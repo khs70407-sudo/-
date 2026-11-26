@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fbf9f7" />
+    <meta name="description" content="오늘 먹고 싶은 한 끼, 세 가지로 빠르게 골라드려요." />
+    <title>오늘의 한끼 — 고민은 짧게, 식사는 즐겁게</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="오늘의 한끼 홈">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 4.2c-6.5 0-11.8 4.8-11.8 10.8s5.3 10.8 11.8 10.8 11.8-4.8 11.8-10.8S22.5 4.2 16 4.2Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 4.4c-.2 4 1.2 6.8 4.2 8.2M12.1 15.9h7.8M12.1 20.1h7.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"/></svg></span>
+          <span class="brand-name">오늘의<span>한끼</span></span>
+        </a>
+        <div class="topbar-right">
+          <div class="weather-pill"><span class="sun-icon">☀</span><span>판교 · 맑음</span><b>22°</b></div>
+          <button class="icon-button" id="settingsOpen" aria-label="취향 설정" title="취향 설정"><svg viewBox="0 0 24 24"><path d="M12 8.7a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6Z"/><path d="m19.4 13.5 1.1.8-1.1 1.9-1.3-.5a7.7 7.7 0 0 1-1.4.8l-.2 1.4h-2.2l-.3-1.4a7.7 7.7 0 0 1-1.5-.8l-1.3.5-1.1-1.9 1.1-.8a7.2 7.2 0 0 1 0-1.7l-1.1-.8 1.1-1.9 1.3.5a7.7 7.7 0 0 1 1.5-.8l.3-1.4h2.2l.2 1.4a7.7 7.7 0 0 1 1.4.8l1.3-.5 1.1 1.9-1.1.8a7.2 7.2 0 0 1 0 1.7Z" transform="translate(-2 -1)"/></svg></button>
+          <div class="avatar" aria-label="사용자 프로필">J</div>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="sparkle">✳</span> YOUR PERSONAL MEAL CURATOR</div>
+            <h1>오늘 한 끼,<br /><span>고민은 저희가 할게요.</span></h1>
+            <p class="hero-sub">지윤님의 오늘을 위한 메뉴 세 가지를 골랐어요.</p>
+            <div class="context-row">
+              <span class="context-item"><span class="context-dot green"></span><span id="mealTime">점심시간</span></span>
+              <span class="context-separator"></span>
+              <span class="context-item"><svg class="pin" viewBox="0 0 16 16"><path d="M8 14s5-4.4 5-8A5 5 0 0 0 3 6c0 3.6 5 8 5 8Zm0-6.3A1.7 1.7 0 1 0 8 4.3a1.7 1.7 0 0 0 0 3.4Z"/></svg>판교</span>
+              <span class="context-separator"></span>
+              <span class="context-item"><span class="weather-mini">☀</span>가벼운 산책하기 좋은 날</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-sun"></div><div class="art-leaf leaf-one"></div><div class="art-leaf leaf-two"></div>
+            <div class="art-plate"><div class="plate-food">🥗</div></div><div class="art-spark spark-one">✦</div><div class="art-spark spark-two">✳</div>
+            <div class="art-caption"><span>오늘의 추천</span><b>입맛도 기분도 산뜻하게</b></div>
+          </div>
+        </section>
+
+        <section class="curation-head">
+          <div><div class="section-kicker">MADE FOR YOU <span>·</span> 3 PICKS</div><h2>오늘은 이 메뉴 어때요?</h2></div>
+          <label class="recent-toggle"><span>최근 먹은 메뉴 포함</span><input id="includeRecent" type="checkbox" /><span class="switch"></span></label>
+        </section>
+        <div class="recent-note" id="recentNote"><span>✓</span> 최근 3일 동안 드신 메뉴는 잠시 쉬어가요.</div>
+        <section class="meal-grid" id="mealGrid" aria-label="오늘의 추천 메뉴"></section>
+        <div class="refresh-row"><span>마음에 드는 메뉴가 없나요?</span><button id="refreshAll"><svg viewBox="0 0 20 20"><path d="M16.5 7A7 7 0 0 0 4 5.1L2.5 7M3 3v4h4M3.5 13A7 7 0 0 0 16 14.9l1.5-1.9M17 17v-4h-4"/></svg>새로운 메뉴 추천받기</button></div>
+      </main>
+
+      <footer><span class="footer-mark">✳</span><span>오늘도 맛있는 한 끼, <b>오늘의 한끼</b>와 함께</span><button id="historyOpen">최근 선택 <span id="historyCount">0</span></button></footer>
+    </div>
+
+    <div class="overlay" id="overlay" hidden></div>
+    <section class="sheet feedback-sheet" id="feedbackSheet" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle" hidden>
+      <div class="sheet-handle"></div><button class="close-button" data-close aria-label="닫기">×</button>
+      <div class="sheet-icon peach">↻</div><div class="sheet-kicker">QUICK SWAP</div><h2 id="feedbackTitle">어떤 메뉴가 당기세요?</h2><p>한 번만 골라주시면 바로 바꿔드릴게요.</p>
+      <div class="feedback-options">
+        <button data-reason="어제 먹음"><span>🔁</span>어제 먹었어요</button><button data-reason="안 땡김"><span>🙅</span>오늘은 안 땡겨요</button><button data-reason="기름짐"><span>🌿</span>가볍게 먹고 싶어요</button><button data-reason="매운 게 당겨요"><span>🌶️</span>매콤한 게 당겨요</button><button data-reason="더 빨리 나오는 메뉴"><span>⚡</span>빨리 먹고 싶어요</button>
+      </div>
+      <button class="sheet-link" id="allergyFromFeedback">알레르기·불호 재료 설정 <span>→</span></button>
+    </section>
+
+    <section class="sheet choice-sheet" id="choiceSheet" role="dialog" aria-modal="true" aria-labelledby="choiceTitle" hidden>
+      <div class="sheet-handle"></div><button class="close-button" data-close aria-label="닫기">×</button><div class="success-mark">✓</div><div class="sheet-kicker">GREAT CHOICE</div><h2 id="choiceTitle">좋은 선택이에요!</h2><p><b id="chosenMeal"></b>이(가) 오늘의 식사 기록에 저장됐어요.</p>
+      <div class="celebrate-banner"><span>✦</span><div><b>결정 피로 탈출 성공!</b><small>이제 맛있게 드시기만 하면 돼요.</small></div><span>✦</span></div>
+      <div class="route-options"><button id="deliveryRoute"><span class="route-icon delivery">↗</span><span><b>배달앱으로 주문하기</b><small>배민 · 쿠팡이츠에서 메뉴 검색</small></span><strong>›</strong></button><button id="mapRoute"><span class="route-icon map">⌖</span><span><b>주변 식당 찾기</b><small>네이버 지도에서 가까운 곳 찾기</small></span><strong>›</strong></button></div>
+      <button class="later-button" data-close>일단 메뉴만 정할게요</button>
+    </section>
+
+    <section class="sheet settings-sheet" id="settingsSheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+      <div class="sheet-handle"></div><button class="close-button" data-close aria-label="닫기">×</button><div class="sheet-icon peach">♡</div><div class="sheet-kicker">YOUR TASTE</div><h2 id="settingsTitle">취향을 기억할게요</h2><p>싫어하는 재료는 추천에서 계속 빼드려요.</p>
+      <label class="field-label" for="ingredientInput">알레르기·불호 재료 또는 카테고리</label><div class="ingredient-entry"><input id="ingredientInput" maxlength="16" placeholder="예: 땅콩, 고수, 한식" /><button id="addIngredient">추가</button></div><div class="ingredient-tags" id="ingredientTags"></div>
+      <div class="settings-info"><span>🔒</span> 설정은 이 기기에만 안전하게 저장돼요.</div><button class="done-button" data-close>저장하기</button>
+    </section>
+
+    <section class="sheet history-sheet" id="historySheet" role="dialog" aria-modal="true" aria-labelledby="historyTitle" hidden>
+      <div class="sheet-handle"></div><button class="close-button" data-close aria-label="닫기">×</button><div class="sheet-icon peach">◷</div><div class="sheet-kicker">YOUR RECENT MEALS</div><h2 id="historyTitle">최근 선택한 메뉴</h2><p>최근 3일간의 식사 기록이에요.</p><div class="history-list" id="historyList"></div><button class="done-button" data-close>확인</button>
+    </section>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
